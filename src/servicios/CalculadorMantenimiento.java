@@ -4,11 +4,17 @@
  */
 package servicios;
 
+import interfaces.ICalculadorMantenimiento;
 import modelo.Activo;
 
-public class CalculadorMantenimiento {
+public class CalculadorMantenimiento implements ICalculadorMantenimiento {
 
+
+    @Override
     public double calcular(Activo activo) {
+
         return activo.calcularMantenimiento();
+
     }
+
 }
