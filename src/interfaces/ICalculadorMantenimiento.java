@@ -1,5 +1,9 @@
 package interfaces;
 
+import modelo.Activo;
+
 public interface ICalculadorMantenimiento {
-    double calcularMantenimiento();
+
+    double calcular(Activo activo);
+
 }

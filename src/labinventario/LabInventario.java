@@ -4,16 +4,40 @@
  */
 package labinventario;
 
+
+import controlador.ActivoController;
 import controlador.Menu;
+import persistencia.ActivoDAO;
 import persistencia.CrearTabla;
+import servicios.ServicioActivo;
+
 
 public class LabInventario {
 
+
     public static void main(String[] args) {
-       
+
+
         CrearTabla.crearTabla();
 
-        Menu menu = new Menu();
+
+        ActivoDAO activoDAO = new ActivoDAO();
+
+        ServicioActivo servicioActivo =
+                new ServicioActivo(activoDAO);
+
+
+        ActivoController controller =
+                new ActivoController(servicioActivo);
+
+
+     
+        Menu menu =
+                new Menu(controller);
+
+
         menu.iniciar();
+
     }
+
 }
